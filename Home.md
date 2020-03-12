@@ -4,4 +4,4 @@
 * 3，Clone potainer, checkout 到稳定版本
 * 4，CD 到clone 到的portainer路径
 * 5，执行yarn, 会自动安装grunt
-6, 
+* 6, 参照https://blog.51cto.com/nosmoking/2301615
