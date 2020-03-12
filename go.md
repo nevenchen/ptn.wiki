@@ -1,0 +1,8 @@
+# 基础
+## 1, GOROOT要直到Go安装路径
+## 2，GOPATH要直到go的ws/src
+## 3, github.com在/src下
+# 下载依赖
+## 1，要用go mod init 生产go.mod
+## 2, go build -ldflags "-s -w"  -o ptn.exe 要 在main.go路径执行
+## 3， 执行中会自动下载依赖
