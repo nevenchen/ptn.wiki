@@ -6,8 +6,8 @@
 * 5，执行yarn, 会读取package.json安装依赖（遇到网络问题可能需要FQ,如果中途下载不到依赖，切换几次服务器，让下载请求重新建立连接）
 * 6, 参照https://blog.51cto.com/nosmoking/2301615
 
-# 遇到的问题
-1，
+# yarn执行中遇到的问题
+* 1，pngquant无法执行
 `
 Exit code: 1
 Command: node lib/install.js
@@ -19,4 +19,4 @@ Output:
   i compiling from source
   × Error: pngquant failed to build, make sure that libpng-dev is installed
 `
-解决：安装pngquant-bin, "npm install -g pngquant-bin"
+* 解决：安装pngquant-bin, "npm install -g pngquant-bin"
