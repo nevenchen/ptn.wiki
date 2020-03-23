@@ -20,3 +20,20 @@ Output:
   × Error: pngquant failed to build, make sure that libpng-dev is installed
 `
 * 解决：安装pngquant-bin, "npm install -g pngquant-bin"
+
+# 前端无法启动
+启动后，页面输入localhost:8999无反应。
+原因：前端并未真正启动，需要启动web-dev-server.
+解决办法：
+1，package.json添加
+` "scripts": {
+    "start-ctn": "webpack-dev-server"
+  }`
+2，
+yarn add webpack webpack-cli -D
+yarn add webpack-dev-server -D
+检查版本：
+npx webpack -v
+npx webpack-cli -v
+3，正确启动方法：
+yarn start-ctn
