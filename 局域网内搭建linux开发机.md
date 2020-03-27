@@ -1,3 +1,4 @@
+# window做linux应用开发的难点   
 有时候我们需要做go,python等开发。   
 例如做go开发的时候，在window上你需要：    
 1，写代码（使用goland）    
@@ -8,9 +9,10 @@
    
 go等和操作系统强相关的程序，在linux上开发更合适，windows上虽然可以有linux虚拟机,但是虚拟机里面运行goland，非常慢。   
 所以需要搭建linux实体机开发环境。   
-但是我们局域办公网内，linux一般不可以上网。我们有的是一台可以联网的笔记本。   
+但是我们局域办公网内，linux一般不可以上网。我们有的是一台可以联网的笔记本。 
+  
+# 环境准备   
 原材料：台式机（linux）,笔记本（windows）,网线一根。   
-   
 1、	保证笔记本通过“无线网络连接”可以正常上网。   
 2、	将台式机通过网线和笔记本连接。   
 3、	将笔记本的“本地连接”和“无线网络连接”的ipv4均设置为自动获取。   
@@ -27,7 +29,8 @@ IP地址为192.168.XXX.12
 默认网关为192.168.XXX.1   
 首选DNS为192.168.XXX.1   
 上述配置源连接：https://www.cnblogs.com/surenliu/p/11282347.html   
-   
+
+# Linux网络配置   
 上面的配置是支持两台windows, 当需要支持Linux的时候，linux需要做如下配置：   
 1，关闭NetworkManager   
 systemctl stop NetworkManager   
@@ -44,8 +47,20 @@ BOOTPROTO=static
 IPADDR=x.x.x.x   
 NETMASK=x.x.x.x   
 GATEWAY=x.x.x.x   
-# 取消NetworkManager管理服务   
-NM_CONTROLLED=no   
+NM_CONTROLLED=no // 取消NetworkManager管理服务      
 ONBOOT=yes   
 `   
 systemctl restart network   
+
+# 安装linux图形界面   
+goland在linux下需要图形界面支持，很多linux都是最小化安装，没有图形界面，启动后会有如下异常：   
+`Unable to detect fraphics environment`   
+需要单独安装图形界面   
+命令如下：   
+yum -y groupinstall "Server with GUI"   
+大概700多兆，安装完后，如果还是不行，执行：“show-installed”查看是否安装成功。   
+@gnome-desktop   
+        -caribou   
+        -caribou-gtk2-module   
+        -caribou-gtk3-module   
+        -redhat-access-gui   
