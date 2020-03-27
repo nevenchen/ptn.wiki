@@ -37,15 +37,15 @@ systemctl disable NetworkManager
 vim /etc/resolv.conf   
 添加：nameserver windows"本地网络”的IP   
    
-3, 网络配置   
-vi /etc/sysconfig/network-scripts/ifcfg-eno1   
+3, 网络配置    
+vi /etc/sysconfig/network-scripts/ifcfg-eno1      
 `
-BOOTPROTO=static
-IPADDR=x.x.x.x
-NETMASK=x.x.x.x
-GATEWAY=x.x.x.x
-# 取消NetworkManager管理服务
-NM_CONTROLLED=no
-ONBOOT=yes
+BOOTPROTO=static   
+IPADDR=x.x.x.x   
+NETMASK=x.x.x.x   
+GATEWAY=x.x.x.x   
+# 取消NetworkManager管理服务   
+NM_CONTROLLED=no   
+ONBOOT=yes   
 `   
-systemctl restart network  
+systemctl restart network   
