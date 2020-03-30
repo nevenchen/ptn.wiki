@@ -65,6 +65,9 @@ yum -y groupinstall "Server with GUI"
         -caribou-gtk3-module   
         -redhat-access-gui   
 # 注意：  
+## 图形界面安装   
 goland需要在linux图形桌面执行，如果是命令终端，会抛出“Unable to detect fraphics environment”  
 切换到图形界面的办法： startx  
 切换到命名终端界面: Ctrl+Alt+F2   
+## 代理机器重启后，linux服务器无法连接网络   
+代理机器重启后，linux服务器无法连接网络，需要重新打开代理机器，重启进行一次网络共享操作。      
